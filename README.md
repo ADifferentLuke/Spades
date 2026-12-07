@@ -201,10 +201,12 @@ Dependencies point one way, from the entry points down to the infrastructure:
 The page itself is `web/index.html`, `web/styles.css` and `web/app.js`. Library code raises
 exceptions from `spades/errors.py` rather than exiting; each entry point decides how to show them.
 
-Run the tests (no keys or network needed; OpenAI, Vapi and the keyring are faked):
+Run the tests from this folder. They need only Python 3.10 or newer, with no setup, keys or
+network (OpenAI, Vapi and the keyring are faked):
 
 ```bash
-.venv/bin/python -m unittest discover -s tests -t .
+python3 -m unittest        # Mac
+py -3 -m unittest          # Windows
 ```
 
 ## Cost

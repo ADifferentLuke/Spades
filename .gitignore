@@ -5,6 +5,9 @@
 .venv/
 __pycache__/
 
+# Your own choices from the Settings dialog (voice, tone changes); the app recreates it
+settings.json
+
 # Temporary files from crash-safe saves (cleaned up automatically)
 .*.tmp
 

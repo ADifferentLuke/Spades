@@ -65,7 +65,7 @@ class ReportTests(unittest.TestCase):
                                       datetime(2026, 12, 6, 15, 11))
         self.assertEqual(md.name, "2026-12-06_1511_my.call_TEST.md")
         self.assertTrue((folder / "2026-12-06_1511_my.call_TEST.json").exists())
-        self.assertIn("# Call report: my.call_TEST", md.read_text())
+        self.assertIn("# Call report: my.call_TEST", md.read_text(encoding="utf-8"))
 
 
 class VoiceTests(unittest.TestCase):
