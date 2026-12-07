@@ -1,0 +1,4 @@
+# Stores your API keys in the OS's encrypted credential store
+# (Mac Keychain, Windows Credential Manager, Linux Secret Service).
+# Optional: without it, keys are saved in a .env file instead.
+keyring>=25

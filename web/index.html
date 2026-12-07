@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Call agent</title>
+<link rel="stylesheet" href="/styles.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header>
+  <div>
+    <button id="sideBtn" title="Show or hide past sessions">History</button>
+    <h1>Call agent</h1><span class="state" id="state"></span>
+  </div>
+  <div>
+    <button id="settingsBtn" title="API keys and phone number">Settings</button>
+    <button id="newBtn" title="Start over">New call</button>
+  </div>
+</header>
+
+<div class="modal" id="modal" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <h2 id="mTitle">Set up your keys</h2>
+    <p class="intro" id="mIntro"></p>
+    <form id="mForm" autocomplete="off"></form>
+    <div class="msg" id="mMsg"></div>
+    <div class="actions">
+      <button id="mCancel" type="button">Cancel</button>
+      <button id="mForce" type="button" hidden>Save anyway</button>
+      <button id="mSave" type="button" class="primary">Check and save</button>
+    </div>
+  </div>
+</div>
+
+<div id="app">
+  <aside id="side"><div class="head">Sessions</div><div id="sessions"></div></aside>
+  <main>
+    <div id="log"><div class="col"><div id="messages"></div></div></div>
+    <footer>
+      <div class="col">
+        <div class="composer">
+          <textarea id="input" rows="1" placeholder="Describe the call you want made…"></textarea>
+          <button class="primary" id="sendBtn">Send</button>
+        </div>
+        <div class="sub" id="sub">Enter to send · Shift+Enter for a new line</div>
+      </div>
+    </footer>
+  </main>
+</div>
+</body>
+</html>

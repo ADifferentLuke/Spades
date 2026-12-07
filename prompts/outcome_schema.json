@@ -1,0 +1,53 @@
+{
+  "type": "object",
+  "properties": {
+    "reached_human": {
+      "type": "boolean"
+    },
+    "rep_name": {
+      "type": "string"
+    },
+    "must_have_goals_met": {
+      "type": "boolean"
+    },
+    "what_was_agreed": {
+      "type": "string"
+    },
+    "dates_committed": {
+      "type": "string"
+    },
+    "reference_numbers": {
+      "type": "string",
+      "description": "every case/ticket/reference number given, with what each is for"
+    },
+    "complaint_filed": {
+      "type": "boolean",
+      "description": "true only if the company confirmed a formal complaint was logged"
+    },
+    "complaint_reference": {
+      "type": "string"
+    },
+    "complaint_response_expected": {
+      "type": "string",
+      "description": "when and how they'll respond"
+    },
+    "money": {
+      "type": "string",
+      "description": "credits, refunds, fees or prices discussed"
+    },
+    "highest_tone_used": {
+      "type": "string",
+      "enum": [
+        "cooperative",
+        "firm",
+        "assertive"
+      ]
+    },
+    "supervisor_involved": {
+      "type": "boolean"
+    },
+    "follow_up_needed": {
+      "type": "string"
+    }
+  }
+}
