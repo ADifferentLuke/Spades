@@ -9,8 +9,8 @@ an AI voice agent makes the call and reports back.
 **Mac:** double-click **Start Call Agent.command**. **Windows:** double-click
 **Start Call Agent.bat**. A Terminal (Mac) or Command Prompt (Windows) window opens, then the page
 opens in your browser at http://127.0.0.1:8765. Leave that window open while you use the page;
-closing it stops the app. Or run `.venv/bin/python webui.py` (Mac) or `.venv\Scripts\python webui.py`
-(Windows) yourself.
+closing it stops the app. To start it from Terminal instead, see
+[Running it from Terminal](#running-it-from-terminal).
 
 The first launch sets things up, which takes a few seconds. It needs Python 3.10 or newer. On Windows,
 get it from [python.org](https://www.python.org/downloads/) and tick **Add python.exe to PATH** on
@@ -140,26 +140,31 @@ keys go in a `.env` file in this folder that only your account can read. Wheneve
 store is available, any keys found in `.env` are moved into it and removed from the file.
 Environment variables, if set, take priority over both.
 
-The launcher sets up a private Python environment in `.venv/` on first run and installs keyring
-there (`requirements.txt`). Keyring is the only library used; everything else is Python's
-standard library. If you run the scripts yourself:
+## Running it from Terminal
+
+The launchers keep a private Python environment in `.venv/` with the one library the app uses,
+keyring (`requirements.txt`); everything else is Python's standard library. The launcher creates
+`.venv/` the first time it runs. If you haven't used a launcher yet, set it up once from this
+folder instead. On a Mac:
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python webui.py
 ```
 
 On Windows (Command Prompt):
 
 ```bat
 py -3 -m venv .venv && .venv\Scripts\pip install -r requirements.txt
-.venv\Scripts\python webui.py
 ```
+
+Then start the page with `.venv/bin/python webui.py` (Windows: `.venv\Scripts\python webui.py`).
+Add `--no-browser` if you'd rather open the link it prints yourself.
 
 ## Command-line version
 
-Everything also works without the page. The first run asks for your keys in Terminal. On
-Windows, use `.venv\Scripts\python` in place of `.venv/bin/python`:
+Everything also works without the page. After the one-time setup in
+[Running it from Terminal](#running-it-from-terminal), the first run asks for your keys in
+Terminal. On Windows, use `.venv\Scripts\python` in place of `.venv/bin/python`:
 
 ```bash
 .venv/bin/python callagent.py "Call Waste Management about my missed yard waste..."
