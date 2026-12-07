@@ -1,0 +1,14 @@
+# Secrets and local environment
+.env
+.env.tmp
+.env.backup
+.venv/
+__pycache__/
+
+# Temporary files from crash-safe saves (cleaned up automatically)
+.*.tmp
+
+# Your calls: these contain account details, transcripts and recording links
+sessions/
+briefs/
+call_reports/

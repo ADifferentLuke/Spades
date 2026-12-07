@@ -121,7 +121,7 @@ class EnvFile:
         out: dict[str, str] = {}
         if not self.path.exists():
             return out
-        for line in self.path.read_text().splitlines():
+        for line in self.path.read_text(encoding="utf-8").splitlines():
             line = line.strip()
             if not line or line.startswith("#") or "=" not in line:
                 continue
@@ -131,7 +131,7 @@ class EnvFile:
 
     def update(self, set_values: Mapping[str, str] | None = None, remove: Iterable[str] = ()) -> None:
         set_values, remove = dict(set_values or {}), set(remove)
-        lines = self.path.read_text().splitlines() if self.path.exists() else []
+        lines = self.path.read_text(encoding="utf-8").splitlines() if self.path.exists() else []
         kept, done = [], set()
         for line in lines:
             is_pair = "=" in line and not line.lstrip().startswith("#")

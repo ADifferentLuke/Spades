@@ -183,7 +183,7 @@ class Terminal:
     def review(self, path: Path, number: str, source: str, verify: list[str]) -> str:
         while True:
             print("\n" + RULE)
-            print(path.read_text())
+            print(path.read_text(encoding="utf-8"))
             print(RULE)
             print(f"Brief saved to: {path}")
             print(f"Number to call: {number or '(none found)'}" + (f"  [source: {source}]" if source else ""))
@@ -212,6 +212,8 @@ class Terminal:
             subprocess.call([editor, str(path)])
         elif sys.platform == "darwin":
             subprocess.call(["open", "-W", "-t", str(path)])
+        elif sys.platform == "win32":
+            subprocess.call(["notepad", str(path)])
         else:
             input(f"Edit {path} in any editor, save it, then press Enter...")
 

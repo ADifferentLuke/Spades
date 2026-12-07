@@ -6,19 +6,26 @@ an AI voice agent makes the call and reports back.
 
 ## Start it
 
-Double-click **Start Call Agent.command**. A Terminal window opens, then the page opens in your
-browser at http://127.0.0.1:8765. Leave the Terminal window open while you use the page; closing
-it stops the app. Or run `.venv/bin/python webui.py` from Terminal.
+**Mac:** double-click **Start Call Agent.command**. **Windows:** double-click
+**Start Call Agent.bat**. A Terminal (Mac) or Command Prompt (Windows) window opens, then the page
+opens in your browser at http://127.0.0.1:8765. Leave that window open while you use the page;
+closing it stops the app. Or run `.venv/bin/python webui.py` (Mac) or `.venv\Scripts\python webui.py`
+(Windows) yourself.
+
+The first launch sets things up, which takes a few seconds. It needs Python 3.10 or newer. On Windows,
+get it from [python.org](https://www.python.org/downloads/) and tick **Add python.exe to PATH** on
+the installer's first screen; the launcher tells you if Python is missing.
 
 The page only works through the link the app opens when it starts (it carries a one-time key that
-changes on every launch), so other programs on your Mac can't use it. If you close that tab, copy
-the link from the Terminal window. A bookmark to the plain address won't work after a restart.
+changes on every launch), so other programs on your computer can't use it. If you close that tab,
+copy the link from the launcher's window. A bookmark to the plain address won't work after a restart.
 
 The first time, macOS may say the file is from an unidentified developer. Right-click it,
 choose **Open**, then **Open** again. If it says it isn't executable, run
-`chmod +x "Start Call Agent.command"` in Terminal once from this folder.
+`chmod +x "Start Call Agent.command"` in Terminal once from this folder. On Windows, if a blue
+"Windows protected your PC" box appears, click **More info**, then **Run anyway**.
 
-The page runs only on your Mac. Nothing is reachable from other computers.
+The page runs only on your computer. Nothing is reachable from other computers.
 
 ## Using the page
 
@@ -142,9 +149,17 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python webui.py
 ```
 
+On Windows (Command Prompt):
+
+```bat
+py -3 -m venv .venv && .venv\Scripts\pip install -r requirements.txt
+.venv\Scripts\python webui.py
+```
+
 ## Command-line version
 
-Everything also works without the page. The first run asks for your keys in Terminal:
+Everything also works without the page. The first run asks for your keys in Terminal. On
+Windows, use `.venv\Scripts\python` in place of `.venv/bin/python`:
 
 ```bash
 .venv/bin/python callagent.py "Call Waste Management about my missed yard waste..."
